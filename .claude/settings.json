@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git commit -m ' *)",
+      "Bash(NODE_PATH=\"C:/Users/ankit/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules\" node \"C:/Users/ankit/AppData/Local/Temp/claude/c--Users-ankit-OneDrive-Desktop-Upside-Down-Project-Agency-Site/0f50a0a4-29ea-44b0-ab2a-5268f001bb44/scratchpad/cal-book-test.js\")"
+    ]
+  }
+}

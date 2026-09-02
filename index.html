@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Peculiex | Creative Digital Solutions</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <meta name="description" content="Peculiex is an award-winning creative digital agency driving results with bold, prismatic design and technical precision."/>
+  <link rel="stylesheet" href="styles.css"/>
+  <script>(function(){try{var t=localStorage.getItem("theme")||"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <style>
+    /* ---- Google Font ---- */
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+
+    /* ---- Home-specific styles ---- */
+
+    /* ===== HERO — FULL-VIEW VIDEO BACKGROUND ===== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #090a0f;
+      padding: 0;
+    }
+
+    /* Transparent navbar when over the hero video */
+    .navbar:not(.scrolled) {
+      background: transparent !important;
+      border-bottom: 1px solid transparent !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .navbar:not(.scrolled) .navbar-logo {
+      color: #ffffff;
+    }
+    .navbar:not(.scrolled) .navbar-links a {
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .navbar:not(.scrolled) .navbar-links a:hover,
+    .navbar:not(.scrolled) .navbar-links a.active {
+      color: #c084fc;
+    }
+    .navbar:not(.scrolled) .menu-toggle span {
+      background: #ffffff;
+    }
+
+    /* Full-bleed background video */
+    .hero-bg-video-wrapper {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-bg-video-wrapper video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(0.9) contrast(1.04);
+    }
+    /* Scrim gradient for optimal contrast and readability */
+    .hero-video-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(8, 9, 14, 0.65) 0%, rgba(8, 9, 14, 0.42) 50%, rgba(8, 9, 14, 0.65) 100%),
+        linear-gradient(180deg, rgba(8, 9, 14, 0.45) 0%, rgba(8, 9, 14, 0.15) 50%, rgba(8, 9, 14, 0.75) 100%);
+      z-index: 2;
+    }
+
+    /* Hero Container & Left-Aligned Layout */
+    .hero-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: clamp(100px, 14vh, 140px);
+      padding-bottom: clamp(60px, 8vh, 90px);
+    }
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      max-width: 920px;
+      margin: 0;
+      text-align: left;
+    }
+
+    .hero-tag-wrap {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 24px;
+    }
+    .tag-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 4px 20px rgba(189, 245, 0, 0.35);
+    }
+    .hero-title {
+      font-size: clamp(34px, 4.8vw, 68px);
+      line-height: 1.08;
+      color: #ffffff;
+      margin-top: 0;
+      margin-bottom: 32px;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      font-weight: 900;
+      text-align: left;
+      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
+    }
+    .hero-title .hero-line {
+      overflow: hidden;
+      display: block;
+    }
+    .hero-title .hero-line-inner {
+      display: block;
+    }
+    .hero-title .prismatic-text {
+      background: linear-gradient(135deg, #a855f7 0%, #ec4899 45%, #f97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+      filter: drop-shadow(0 2px 18px rgba(236, 72, 153, 0.5));
+    }
+    .hero-btns {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Primary CTA */
+    .hero-btns .btn-wave {
+      background: #ffffff;
+      color: #0d0e14;
+      font-weight: 700;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+    }
+    .hero-btns .btn-wave:hover {
+      color: #ffffff;
+    }
+    .hero-btns .btn-wave .material-symbols-outlined {
+      color: var(--color-primary);
+      transition: color 0.3s ease;
+    }
+    .hero-btns .btn-wave:hover .material-symbols-outlined {
+      color: #ffffff;
+    }
+
+    /* Primary hero CTA — shine sweep + gentle zoom in/out */
+    .hero-cta-shine { position: relative; overflow: hidden; }
+    .hero-cta-shine .magnetic-inner { position: relative; z-index: 5; display: inline-flex; align-items: center; gap: 8px; animation: heroCtaZoom 2.6s ease-in-out infinite; transform-origin: center; }
+    .hero-cta-shine::after {
+      content: ''; position: absolute; top: 0; left: -130%; width: 55%; height: 100%;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.55) 50%, transparent 100%);
+      transform: skewX(-20deg); z-index: 4; pointer-events: none;
+      animation: heroCtaShine 3.4s ease-in-out infinite;
+    }
+    @keyframes heroCtaZoom { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    @keyframes heroCtaShine { 0%, 12% { left: -130%; } 50%, 100% { left: 155%; } }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-cta-shine .magnetic-inner, .hero-cta-shine::after { animation: none; }
+    }
+
+    /* Secondary Hero Button — Frosted Glass Outline */
+    .btn-outline-hero {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-family: var(--font-label);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.35s var(--ease-out-expo);
+      text-shadow: 0 1px 6px rgba(0,0,0,0.3);
+    }
+    .btn-outline-hero:hover {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.85);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 24px rgba(255, 255, 255, 0.25);
+    }
+    /* Responsive adjustments */
+    @media (max-width: 1023px) {
+      .hero {
+        min-height: 100svh;
+        min-height: 100dvh;
+        padding: 0;
+      }
+      .hero-container {
+        padding-top: clamp(100px, 14vh, 130px);
+        padding-bottom: clamp(32px, 5vh, 50px);
+      }
+      .hero-content {
+        max-width: 100%;
+      }
+    }
+    @media (max-width: 767px) {
+      .hero {
+        min-height: 100svh;
+        min-height: 100dvh;
+        padding: 0;
+      }
+      .hero-container {
+        padding-top: clamp(88px, 13vh, 110px);
+        padding-bottom: clamp(24px, 4vh, 36px);
+      }
+      .hero-title {
+        font-size: clamp(26px, 6.8vw, 36px);
+        margin-bottom: 18px;
+      }
+    .email-toast {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      z-index: 100001;
+      background: var(--color-on-background);
+      color: #fff;
+      padding: 18px 32px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 500;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s var(--ease-out-expo);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .email-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: all;
+    }
+    .email-toast-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .email-toast-icon svg {
+      width: 12px;
+      height: 12px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Stats — handled in styles.css (stats-cinematic) */
+
+    /* Works grid */
+    .works-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+    @media(min-width:768px){ .works-grid { grid-template-columns: repeat(12,1fr); gap: 48px; } }
+    .work-large { grid-column: 1 / -1; }
+    @media(min-width:768px){ .work-large { grid-column: span 8; } .work-small { grid-column: span 4; margin-top: 96px; } }
+    .work-card { position: relative; border-radius: var(--radius-xl); overflow: hidden; cursor: pointer; }
+    .work-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out-expo); }
+    .work-card:hover img { transform: scale(1.06) rotate(0.5deg); }
+    .work-large .work-img { aspect-ratio: 16/10; }
+    .work-small .work-img { aspect-ratio: 4/5; }
+    .work-img { position: relative; overflow: hidden; border-radius: var(--radius-xl); }
+    .work-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 40px; background: linear-gradient(to top, rgba(25,28,29,0.92) 0%, rgba(25,28,29,0.5) 60%, transparent 100%); border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
+    .work-tags { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .work-title { font-family: var(--font-headline); font-weight: 700; color: #fff; }
+    .work-large .work-title { font-size: clamp(24px, 3vw, 40px); }
+    .work-small .work-title { font-size: clamp(20px, 2.5vw, 30px); }
+
+    /* Section header */
+    .section-header { display: flex; flex-direction: column; gap: 16px; margin-bottom: 80px; }
+    @media(min-width:768px){ .section-header { flex-direction: row; justify-content: space-between; align-items: flex-end; } }
+    .section-header h2 { margin-bottom: 16px; }
+
+    /* Method cards */
+    .method-section { position: relative; border-radius: var(--radius-2xl); border: 1px solid rgba(255,255,255,0.5); box-shadow: 0 4px 40px rgba(0,0,0,0.04); overflow: hidden; margin: 48px 0; }
+    .method-grid { display: grid; grid-template-columns: 1fr; gap: 32px; padding: 16px; }
+    @media(min-width:768px){ .method-grid { grid-template-columns: repeat(3,1fr); padding: 32px; } }
+    .method-card { padding: 40px; border-radius: var(--radius-lg); }
+    .method-icon { width: 64px; height: 64px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; margin-bottom: 32px; font-size: 28px; backdrop-filter: blur(8px); }
+    .method-icon.purple { background: rgba(139,44,245,0.1); color: var(--color-primary); border: 1px solid rgba(139,44,245,0.15); }
+    .method-icon.orange { background: rgba(205,72,0,0.1); color: var(--color-secondary-container); border: 1px solid rgba(205,72,0,0.15); }
+    .method-icon.green { background: rgba(86,113,0,0.1); color: var(--color-tertiary-container); border: 1px solid rgba(86,113,0,0.15); }
+    .method-card h3 { font-family: var(--font-headline); font-size: 28px; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.01em; }
+    .method-card p { color: var(--color-on-surface-variant); font-size: 17px; line-height: 1.7; }
+    @media(min-width:768px){ .method-card:nth-child(2) { transform: translateY(32px); } .method-card:nth-child(3) { transform: translateY(64px); } }
+
+    /* CTA Banner */
+    .cta-banner { position: relative; border-radius: var(--radius-2xl); overflow: hidden; padding: clamp(60px, 8vw, 112px) clamp(24px, 5vw, 64px); text-align: center; }
+    .cta-banner::before { content: ''; position: absolute; inset: 0; background: rgba(248,249,250,0.08); backdrop-filter: blur(4px); pointer-events: none; }
+    .cta-glass-1 { position: absolute; top: -96px; left: -96px; width: 256px; height: 256px; background: rgba(255,255,255,0.2); border-radius: 50%; filter: blur(60px); pointer-events: none; }
+    .cta-glass-2 { position: absolute; bottom: -96px; right: -96px; width: 256px; height: 256px; background: rgba(0,0,0,0.2); border-radius: 50%; filter: blur(60px); pointer-events: none; }
+    .cta-content { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
+    .cta-content h2 { color: #fff; margin-bottom: 32px; font-weight: 800; line-height: 1.1; }
+    .cta-content p { color: rgba(255,255,255,0.88); font-size: clamp(16px,1.8vw,24px); margin-bottom: 48px; font-weight: 300; }
+
+    /* Prismatic gradient background */
+    .prismatic-gradient { background: var(--gradient-prismatic); }
+
+    /* ---- Home Responsive ---- */
+
+    /* Email toast — mobile-safe */
+    @media (max-width: 767px) {
+      .email-toast {
+        max-width: calc(100vw - 32px);
+        white-space: normal;
+        text-align: center;
+        padding: 16px 24px;
+        font-size: 14px;
+        border-radius: 16px;
+      }
+      .section-header { margin-bottom: 48px; }
+      .method-section { margin: 24px 0; }
+      .method-grid { padding: 12px; gap: 20px; }
+      .work-overlay { padding: 24px; }
+      .stats-cinematic-grid { gap: 12px; }
+    }
+
+    @media (max-width: 480px) {
+      .cta-banner { padding: clamp(40px, 8vw, 80px) clamp(16px, 5vw, 40px); }
+      .stat-card-inner { padding: 20px 14px 18px; }
+      .oc-name { font-size: clamp(12px, 3.5vw, 16px); }
+    }
+
+    /* Very small screens (320px range) */
+    @media (max-width: 360px) {
+      :root { --margin-mobile: 12px; }
+      .stats-cinematic-grid { gap: 8px; }
+      .stat-card-inner { padding: 16px 10px 14px; gap: 10px; }
+      .stat-cinematic-number { font-size: clamp(28px, 9vw, 40px); }
+      .stat-cinematic-label { font-size: 11px; }
+      .stat-icon-ring { width: 36px; height: 36px; border-radius: 8px; }
+      .stat-icon-ring svg { width: 16px; height: 16px; }
+      .oc-list-wrapper { left: 12px; width: calc(100% - 60px); }
+      .oc-name { font-size: clamp(11px, 3.2vw, 14px); }
+      .oc-row { gap: 8px; padding: 4px 0; }
+      .oc-num { font-size: 9px; min-width: 16px; }
+      .oc-label { left: 12px; top: 16px; font-size: 9px; }
+      .oc-right { right: 8px; }
+      .email-toast { max-width: calc(100vw - 24px); padding: 14px 18px; font-size: 13px; }
+      .cta-banner { padding: 40px 12px; }
+    }
+
+    /* ===== CLIENTS CARD DECK SECTION ===== */
+    .clients-deck-section {
+      position: relative;
+      overflow: hidden;
+      background: var(--color-background);
+      padding: 100px 0 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: auto;
+    }
+    .clients-deck-section.dealt { min-height: auto; }
+
+    /* Ambient orbs */
+    .cd-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.18;
+    }
+    .cd-orb-1 { width: 520px; height: 520px; background: rgba(139,44,245,0.25); top: -120px; left: -100px; }
+    .cd-orb-2 { width: 440px; height: 440px; background: rgba(205,72,0,0.18); top: 30%; right: -80px; }
+    .cd-orb-3 { width: 380px; height: 380px; background: rgba(86,113,0,0.15); bottom: -80px; left: 30%; }
+
+    /* Header */
+    .cd-header-wrap {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 0 24px;
+      margin-bottom: 40px;
+    }
+
+    /* Deck Container */
+    .cd-deck-container {
+      position: relative;
+      width: 100%;
+      flex-grow: 1;
+      min-height: 280px;
+      z-index: 5;
+      perspective: 1500px;
+      /* reveal from below as the section scrolls into view */
+      opacity: 0;
+      transform: translateY(56px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.22,1,.36,1);
+    }
+    .clients-deck-section.dealt .cd-deck-container { min-height: 440px; opacity: 1; transform: none; }
+
+    /* Card deck area */
+    .cd-deck-area {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      transition: transform 0.4s cubic-bezier(.22,1,.36,1);
+    }
+    .cd-deck-area.active { pointer-events: all; }
+
+    /* Footer / Controls */
+    .cd-footer-wrap {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 60px;
+      margin-top: 20px;
+    }
+
+    .cd-deal-btn {
+      transition: opacity 0.4s, transform 0.4s;
+    }
+    .cd-deal-btn.out {
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    /* Reset button */
+    .cd-reset-btn {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(139,44,245,0.1);
+      border-radius: var(--radius-full);
+      padding: 12px 28px;
+      font-family: var(--font-label);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--color-on-surface-variant);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.4s 0.1s, background 0.2s, transform 0.4s 0.1s, box-shadow 0.3s;
+      white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .cd-reset-btn.show { opacity: 1; pointer-events: all; transform: translateY(0); }
+    .cd-reset-btn:hover {
+      background: rgba(255,255,255,0.92);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(139,44,245,0.12);
+      border-color: rgba(139,44,245,0.2);
+    }
+
+    /* Individual card wrapper */
+    .cd-card-wrap {
+      position: absolute;
+      width: 200px;
+      height: 256px;
+      cursor: pointer;
+      will-change: transform, left, top;
+      transition: transform 0.45s cubic-bezier(.22,1,.36,1), box-shadow 0.3s ease;
+    }
+
+    .cd-card-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    /* hover lift (straighten + raise) is applied via JS using each card's base angle */
+
+    .cd-card-face, .cd-card-back {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-xl);
+    }
+
+    /* "Read story" hint that appears on hover */
+    .cd-card-cta {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-label);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: #15131c;
+      background: rgba(255,255,255,0.95);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+      z-index: 2;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    }
+    .cd-card-wrap:hover .cd-card-cta { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Colourful card front (gradient set per-card via inline style) */
+    .cd-card-face {
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 16px 38px rgba(17,17,26,0.24), inset 0 1px 0 rgba(255,255,255,0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 1.8vw, 18px);
+      padding: clamp(16px, 2.6vw, 26px) clamp(12px, 2vw, 20px);
+      overflow: hidden;
+      transition: box-shadow 0.25s ease;
+    }
+    /* soft top sheen for depth */
+    .cd-card-face::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,0.30), transparent 58%);
+      pointer-events: none;
+    }
+
+    /* Per-card glow — disabled for a clean professional look */
+    .cd-card-glow { display: none; }
+
+    /* Monogram — frosted white chip on the colourful card */
+    .cd-card-monogram {
+      width: clamp(46px, 6.2vw, 64px);
+      height: clamp(46px, 6.2vw, 64px);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-size: clamp(13px, 1.8vw, 18px);
+      font-weight: 800;
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      position: relative; z-index: 1;
+    }
+
+    .cd-card-name {
+      font-family: var(--font-headline);
+      font-size: clamp(12.5px, 1.5vw, 16px);
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.75), 0 0 4px rgba(0,0,0,0.5);
+      position: relative; z-index: 1;
+      padding: 0 4px;
+    }
+
+    .cd-card-sector {
+      font-family: var(--font-label);
+      font-size: clamp(9px, 1.1vw, 11px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.92);
+      text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+      position: relative; z-index: 1;
+    }
+
+    /* Card back */
+    .cd-card-back {
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 22px 18px;
+      border: 1px solid rgba(255,255,255,0.5);
+      box-shadow:
+        0 16px 44px rgba(139,44,245,0.16),
+        inset 0 1px 0 rgba(255,255,255,0.7);
+      border-radius: var(--radius-xl);
+    }
+
+    .cd-back-tag {
+      font-family: var(--font-label);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      font-weight: 600;
+    }
+
+    .cd-back-detail {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 400;
+      text-align: center;
+      line-height: 1.55;
+      opacity: 0.92;
+    }
+
+    /* Stacked state */
+    .cd-card-wrap.stacked {
+      left: 50% !important;
+      top: 50% !important;
+      margin-left: -100px;
+      margin-top: -128px;
+    }
+
+    /* Flying animation */
+    .cd-card-wrap.flying {
+      transition:
+        left 0.75s cubic-bezier(.22,1,.36,1),
+        top 0.75s cubic-bezier(.22,1,.36,1),
+        transform 0.75s cubic-bezier(.22,1,.36,1),
+        opacity 0.5s;
+    }
+
+    .cd-card-wrap.returning {
+      transition:
+        left 0.55s cubic-bezier(.4,0,.2,1),
+        top 0.55s cubic-bezier(.4,0,.2,1),
+        transform 0.55s cubic-bezier(.4,0,.2,1),
+        opacity 0.4s;
+    }
+    /* settled fan state — snappy transform for hover, smooth left/top for collect */
+    .cd-card-wrap.fanned {
+      transition:
+        transform 0.45s cubic-bezier(.22,1,.36,1),
+        left 0.6s cubic-bezier(.22,1,.36,1),
+        top 0.6s cubic-bezier(.22,1,.36,1),
+        box-shadow 0.3s ease;
+    }
+    .cd-card-wrap.fanned:hover {
+      box-shadow: 0 26px 60px rgba(17,17,26,0.18);
+    }
+
+    /* ===== CLIENT POP-UP MODAL ===== */
+    .cd-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .cd-modal.open { opacity: 1; pointer-events: auto; }
+    .cd-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,8,20,0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .cd-modal-card {
+      position: relative;
+      z-index: 2;
+      width: min(440px, 92vw);
+      border-radius: 26px;
+      padding: 52px 34px 40px;
+      text-align: center;
+      /* colour set per-card via JS to match the chosen card */
+      background: var(--color-primary);
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+      transform: translateY(24px) scale(0.94);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(.22,1,.36,1), opacity 0.4s ease;
+      overflow: hidden;
+    }
+    .cd-modal.open .cd-modal-card { transform: none; opacity: 1; }
+    .cd-modal-name {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(24px, 3.2vw, 30px);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #fff;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.28);
+      margin-bottom: 10px;
+    }
+    .cd-modal-sector {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 24px;
+    }
+    .cd-modal-divider {
+      width: 44px; height: 3px; border-radius: 2px;
+      background: rgba(255,255,255,0.7);
+      margin: 0 auto 22px;
+    }
+    .cd-modal-tag {
+      font-family: var(--font-label);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 12px;
+    }
+    .cd-modal-detail {
+      font-family: var(--font-body);
+      font-size: clamp(15px, 1.6vw, 17px);
+      line-height: 1.7;
+      color: #fff;
+      max-width: 34ch;
+      margin: 0 auto;
+    }
+    .cd-modal-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      cursor: pointer;
+      display: grid; place-items: center;
+      transition: background 0.3s ease, transform 0.3s ease;
+      z-index: 3;
+    }
+    .cd-modal-close:hover { background: rgba(255,255,255,0.32); transform: rotate(90deg); }
+
+    /* Responsive */
+    @media (max-width: 767px) {
+      .cd-stage { min-height: 60vh; padding: 60px 24px; }
+      .cd-card-wrap { width: 160px; height: 206px; }
+      .cd-card-wrap.stacked { margin-left: -80px; margin-top: -103px; }
+      .cd-card-face { gap: 12px; padding: 18px 14px; }
+      .cd-card-monogram { width: 54px; height: 54px; font-size: 14px; }
+      .cd-card-name { font-size: 12.5px; }
+      .cd-reset-btn { bottom: 20px; padding: 10px 22px; font-size: 12px; }
+    }
+    @media (max-width: 480px) {
+      .cd-card-wrap { width: 144px; height: 186px; }
+      .cd-card-wrap.stacked { margin-left: -72px; margin-top: -93px; }
+      .cd-card-face { gap: 10px; padding: 14px 12px; }
+      .cd-card-monogram { width: 48px; height: 48px; font-size: 13px; }
+      .cd-card-name { font-size: 11.5px; }
+      .cd-card-sector { font-size: 9.5px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress"></div>
+
+  <!-- Page Transition -->
+  <div class="page-transition"></div>
+
+  <!-- Loader -->
+  <!-- Loader (Home page only) — white theme, orbiting icons -->
+  <div class="loader" id="loader">
+    <!-- Orbiting icon ring -->
+    <div class="loader-orbit" id="loader-orbit"></div>
+
+    <div class="loader-content">
+      <!-- Brand name with 3D flip animation -->
+      <h1 class="loader-brand" id="loader-brand">
+        <span class="loader-letter">P</span><span class="loader-letter">e</span><span class="loader-letter">c</span><span class="loader-letter">u</span><span class="loader-letter">l</span><span class="loader-letter">i</span><span class="loader-letter">e</span><span class="loader-letter">x</span>
+      </h1>
+      <!-- Subtext -->
+      <p class="loader-subtext">Creative Digital Agency</p>
+      <!-- Progress bar + percentage -->
+      <div class="loader-bar"><i id="loader-barfill"></i></div>
+      <div class="loader-pct" id="loader-pct">0%</div>
+    </div>
+    <!-- Flash glow overlay -->
+    <div class="loader-glow-flash" id="loader-glow-flash"></div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html" class="active">Home</a>
+    <a href="services.html">Services</a>
+    <a href="influencer-marketing.html">Influencer Marketing</a>
+    <a href="work.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">Peculiex</a>
+      <div class="navbar-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="services.html">Services</a>
+        <a href="influencer-marketing.html">Influencer Marketing</a>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a href="contact.html" class="navbar-cta magnetic">
+        <span class="magnetic-inner">Talk</span>
+        <svg class='wave-svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0,30 Q50,-5 100,30 L100,100 L0,100 Z' fill='#8B2CF5'/></svg>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <main>
+
+    <!-- ===== HERO SECTION (FULL VIEWPORT VIDEO BACKGROUND) ===== -->
+    <section class="hero" id="hero">
+      <!-- Fullscreen Background Video -->
+      <div class="hero-bg-video-wrapper">
+        <video id="hero-video" autoplay loop muted playsinline preload="auto">
+          <source src="assets/peculiex-showreel.mp4" type="video/mp4">
+        </video>
+        <div class="hero-video-scrim"></div>
+      </div>
+
+      <!-- Hero Content left-aligned with proper margins and padding -->
+      <div class="container hero-container">
+        <div class="hero-content">
+          <!-- 1. Tag / Pill -->
+          <div class="reveal hero-tag-wrap">
+            <span class="tag-acid tag-hero-pill">Digital Agency</span>
+          </div>
+
+          <!-- 2. Main Title -->
+          <h1 class="display-xl hero-title">
+            <div class="hero-line"><div class="hero-line-inner">Your Business Doesn't</div></div>
+            <div class="hero-line"><div class="hero-line-inner">Have a Marketing Problem.</div></div>
+            <div class="hero-line"><div class="hero-line-inner">It Has a <span class="prismatic-text">Trust Problem.</span></div></div>
+          </h1>
+
+          <!-- 3. Primary CTA Button -->
+          <div class="hero-btns">
+            <a href="contact.html" class="btn-wave magnetic hero-cta-shine">
+              <span class="magnetic-inner">
+                Build My Growth System
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </span>
+              <svg class='wave-svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0,30 Q50,-5 100,30 L100,100 L0,100 Z' fill='#8B2CF5'/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LUXURY STATS — AWARD-LEVEL ===== -->
+    <section class="stats-cinematic" id="stats-cinematic">
+      <!-- Animated gradient mesh background -->
+      <div class="stats-mesh-bg">
+        <div class="stats-mesh-orb stats-orb-1"></div>
+        <div class="stats-mesh-orb stats-orb-2"></div>
+        <div class="stats-mesh-orb stats-orb-3"></div>
+      </div>
+      <!-- Noise texture overlay -->
+      <div class="stats-noise-overlay"></div>
+      <!-- Horizontal animated line -->
+      <div class="stats-horizon-line"></div>
+
+      <div class="container relative z-10">
+        <!-- Section label + heading -->
+        <div class="stats-micro-label">
+          <span class="stats-micro-dot"></span>
+          <span>Results</span>
+        </div>
+        <h2 class="stats-heading">Our Impact in Numbers</h2>
+
+        <div class="stats-cinematic-grid">
+
+          <!-- Stat 1 -->
+          <div class="stat-cinematic-card" data-stat-index="0">
+            <div class="stat-card-border-glow"></div>
+            <div class="stat-card-inner">
+              <div class="stat-icon-ring">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <div class="stat-value-row">
+                <span class="stat-cinematic-number" data-count="120">0</span>
+                <span class="stat-cinematic-plus">+</span>
+              </div>
+              <div class="stat-cinematic-label">Projects Delivered</div>
+              <div class="stat-progress-bar"><div class="stat-progress-fill" data-width="92"></div></div>
+            </div>
+            <div class="stat-card-spotlight"></div>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="stat-cinematic-card" data-stat-index="1">
+            <div class="stat-card-border-glow"></div>
+            <div class="stat-card-inner">
+              <div class="stat-icon-ring">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="stat-value-row">
+                <span class="stat-cinematic-number" data-count="50">0</span>
+                <span class="stat-cinematic-plus">+</span>
+              </div>
+              <div class="stat-cinematic-label">Happy Clients</div>
+              <div class="stat-progress-bar"><div class="stat-progress-fill" data-width="85"></div></div>
+            </div>
+            <div class="stat-card-spotlight"></div>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="stat-cinematic-card" data-stat-index="2">
+            <div class="stat-card-border-glow"></div>
+            <div class="stat-card-inner">
+              <div class="stat-icon-ring">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="stat-value-row">
+                <span class="stat-cinematic-number" data-count="8">0</span>
+                <span class="stat-cinematic-plus">+</span>
+              </div>
+              <div class="stat-cinematic-label">Years Experience</div>
+              <div class="stat-progress-bar"><div class="stat-progress-fill" data-width="72"></div></div>
+            </div>
+            <div class="stat-card-spotlight"></div>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="stat-cinematic-card" data-stat-index="3">
+            <div class="stat-card-border-glow"></div>
+            <div class="stat-card-inner">
+              <div class="stat-icon-ring">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div class="stat-value-row">
+                <span class="stat-cinematic-number" data-count="15">0</span>
+                <span class="stat-cinematic-plus">+</span>
+              </div>
+              <div class="stat-cinematic-label">Awards Won</div>
+              <div class="stat-progress-bar"><div class="stat-progress-fill" data-width="78"></div></div>
+            </div>
+            <div class="stat-card-spotlight"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SELECTED WORKS ===== -->
+    <div class="horizontal-scroll-section" id="work">
+      <div class="horizontal-scroll-sticky">
+        <div class="horizontal-scroll-track">
+          
+          <!-- Intro Card -->
+          <div class="horizontal-scroll-card" style="display:flex; flex-direction:column; justify-content:center; padding-right: 80px;">
+            <div class="reveal">
+              <h2 class="display-xl" style="margin-bottom: 24px;">Selected<br>Works</h2>
+              <p class="body-lg text-muted" style="max-width: 400px; margin-bottom: 48px;">A curated collection of our most impactful digital transformations.</p>
+              <a href="work.html" class="btn-wave magnetic" style="display: inline-flex;">
+                <span class="magnetic-inner">View All Projects</span>
+                <svg class="wave-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,30 Q50,-5 100,30 L100,100 L0,100 Z" fill="#8B2CF5"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Client: Logan College -->
+          <div class="horizontal-scroll-card">
+            <div class="work-card tilt-card" style="height: 70vh; max-height: 700px; display: flex; flex-direction: column; justify-content: center;">
+              <div class="tilt-card-inner" style="position: relative; height: 100%; width: 100%; border-radius: var(--radius-xl); overflow: hidden;">
+                <picture><source media="(max-width: 768px)" srcset="assets/clients/logan-1x1.jpg"><img src="assets/clients/logan-16x9.jpg" alt="Logan College" loading="lazy" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;"/></picture>
+                <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 50%); z-index: 1; pointer-events: none;"></div>
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: clamp(14px, 4.5vw, 48px); z-index: 2; display: flex; flex-direction: column; gap: 12px; pointer-events: none;">
+                  <div class="work-tags"><span class="tag-acid">Education Branding</span></div>
+                  <h3 class="display-sm" style="color: #ffffff; margin: 0; text-shadow: 0 4px 24px rgba(0,0,0,0.5);">Logan College</h3>
+                </div>
+                <a href="work.html" class="work-card-arrow" aria-label="View Project"><span class="material-symbols-outlined">arrow_forward</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Client: Kanak Cargo -->
+          <div class="horizontal-scroll-card">
+            <div class="work-card tilt-card" style="height: 70vh; max-height: 700px; display: flex; flex-direction: column; justify-content: center;">
+              <div class="tilt-card-inner" style="position: relative; height: 100%; width: 100%; border-radius: var(--radius-xl); overflow: hidden;">
+                <picture><source media="(max-width: 768px)" srcset="assets/clients/kanak-1x1.jpg"><img src="assets/clients/kanak-16x9.jpg" alt="Kanak Cargo" loading="lazy" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;"/></picture>
+                <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 50%); z-index: 1; pointer-events: none;"></div>
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: clamp(14px, 4.5vw, 48px); z-index: 2; display: flex; flex-direction: column; gap: 12px; pointer-events: none;">
+                  <div class="work-tags"><span class="tag-acid">Logistics</span></div>
+                  <h3 class="display-sm" style="color: #ffffff; margin: 0; text-shadow: 0 4px 24px rgba(0,0,0,0.5);">Kanak Cargo</h3>
+                </div>
+                <a href="work.html" class="work-card-arrow" aria-label="View Project"><span class="material-symbols-outlined">arrow_forward</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Client: DIAS -->
+          <div class="horizontal-scroll-card">
+            <div class="work-card tilt-card" style="height: 70vh; max-height: 700px; display: flex; flex-direction: column; justify-content: center;">
+              <div class="tilt-card-inner" style="position: relative; height: 100%; width: 100%; border-radius: var(--radius-xl); overflow: hidden;">
+                <picture><source media="(max-width: 768px)" srcset="assets/clients/dias-1x1.jpg"><img src="assets/clients/dias-16x9.jpg" alt="Delhi Institute of Advanced Studies" loading="lazy" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;"/></picture>
+                <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 50%); z-index: 1; pointer-events: none;"></div>
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: clamp(14px, 4.5vw, 48px); z-index: 2; display: flex; flex-direction: column; gap: 12px; pointer-events: none;">
+                  <div class="work-tags"><span class="tag-acid">Brand Identity</span></div>
+                  <h3 class="display-sm" style="color: #ffffff; margin: 0; text-shadow: 0 4px 24px rgba(0,0,0,0.5);">DIAS</h3>
+                </div>
+                <a href="work.html" class="work-card-arrow" aria-label="View Project"><span class="material-symbols-outlined">arrow_forward</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Client: Gratification Consultants -->
+          <div class="horizontal-scroll-card">
+            <div class="work-card tilt-card" style="height: 70vh; max-height: 700px; display: flex; flex-direction: column; justify-content: center;">
+              <div class="tilt-card-inner" style="position: relative; height: 100%; width: 100%; border-radius: var(--radius-xl); overflow: hidden;">
+                <picture><source media="(max-width: 768px)" srcset="assets/clients/gratification-1x1.jpg"><img src="assets/clients/gratification-16x9.jpg" alt="Gratification Consultants" loading="lazy" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;"/></picture>
+                <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 50%); z-index: 1; pointer-events: none;"></div>
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: clamp(14px, 4.5vw, 48px); z-index: 2; display: flex; flex-direction: column; gap: 12px; pointer-events: none;">
+                  <div class="work-tags"><span class="tag-acid">Aviation & Aerospace</span></div>
+                  <h3 class="display-sm" style="color: #ffffff; margin: 0; text-shadow: 0 4px 24px rgba(0,0,0,0.5);">Gratification Consultants</h3>
+                </div>
+                <a href="work.html" class="work-card-arrow" aria-label="View Project"><span class="material-symbols-outlined">arrow_forward</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Client: DIST -->
+          <div class="horizontal-scroll-card">
+            <div class="work-card tilt-card" style="height: 70vh; max-height: 700px; display: flex; flex-direction: column; justify-content: center;">
+              <div class="tilt-card-inner" style="position: relative; height: 100%; width: 100%; border-radius: var(--radius-xl); overflow: hidden;">
+                <picture><source media="(max-width: 768px)" srcset="assets/clients/dist-1x1.jpg"><img src="assets/clients/dist-16x9.jpg" alt="DIST Science and Tech" loading="lazy" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;"/></picture>
+                <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 50%); z-index: 1; pointer-events: none;"></div>
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: clamp(14px, 4.5vw, 48px); z-index: 2; display: flex; flex-direction: column; gap: 12px; pointer-events: none;">
+                  <div class="work-tags"><span class="tag-acid">Web Platform</span></div>
+                  <h3 class="display-sm" style="color: #ffffff; margin: 0; text-shadow: 0 4px 24px rgba(0,0,0,0.5);">DIST</h3>
+                </div>
+                <a href="work.html" class="work-card-arrow" aria-label="View Project"><span class="material-symbols-outlined">arrow_forward</span></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Client: Person to Personality -->
+          <div class="horizontal-scroll-card">
+            <div class="work-card tilt-card" style="height: 70vh; max-height: 700px; display: flex; flex-direction: column; justify-content: center;">
+              <div class="tilt-card-inner" style="position: relative; height: 100%; width: 100%; border-radius: var(--radius-xl); overflow: hidden;">
+                <picture><source media="(max-width: 768px)" srcset="assets/clients/person-1x1.jpg"><img src="assets/clients/person-16x9.jpg" alt="Person to Personality" loading="lazy" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;"/></picture>
+                <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 50%); z-index: 1; pointer-events: none;"></div>
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: clamp(14px, 4.5vw, 48px); z-index: 2; display: flex; flex-direction: column; gap: 12px; pointer-events: none;">
+                  <div class="work-tags"><span class="tag-acid">Personal Branding</span></div>
+                  <h3 class="display-sm" style="color: #ffffff; margin: 0; text-shadow: 0 4px 24px rgba(0,0,0,0.5);">Person to Personality</h3>
+                </div>
+                <a href="work.html" class="work-card-arrow" aria-label="View Project"><span class="material-symbols-outlined">arrow_forward</span></a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ABOUT / MANIFESTO ===== -->
+    <section class="about-manifesto-section" id="about-manifesto">
+      <!-- Ambient floating orbs -->
+      <div class="manifesto-orb manifesto-orb-1"></div>
+      <div class="manifesto-orb manifesto-orb-2"></div>
+      <div class="manifesto-orb manifesto-orb-3"></div>
+
+      <div class="container">
+        <div class="about-manifesto-grid">
+
+          <!-- Left column: label + typewriter headline -->
+          <div class="about-manifesto-left">
+            <span class="tag-acid" style="margin-bottom:28px;display:inline-block;">Who We Are</span>
+            <h2 class="about-manifesto-heading">
+              <span class="manifesto-line"><span class="manifesto-line-inner">It's a Voice,</span></span>
+              <span class="manifesto-line"><span class="manifesto-line-inner">a Vibe,</span></span>
+              <span class="manifesto-line"><span class="manifesto-line-inner">a Vision.</span></span>
+            </h2>
+            <p class="about-manifesto-typewriter" id="about-typewriter"></p>
+          </div>
+
+          <!-- Right column: timeline values -->
+          <div class="about-manifesto-right">
+            <div class="about-timeline-line"><div class="about-timeline-line-fill" id="timeline-fill"></div></div>
+
+            <div class="about-timeline-item" data-step="1">
+              <div class="about-timeline-dot"><span class="about-timeline-ping"></span></div>
+              <div class="about-value-card" data-tilt>
+                <div class="about-value-icon">
+                  <span class="material-symbols-outlined">explore</span>
+                </div>
+                <div class="about-value-number">01</div>
+                <h3 class="about-value-title">Discovery</h3>
+                <p class="about-value-desc">We immerse ourselves in your brand DNA, mapping market landscapes and user psychologies to unearth the white space where opportunity lives.</p>
+                <div class="about-card-glow"></div>
+              </div>
+            </div>
+
+            <div class="about-timeline-item" data-step="2">
+              <div class="about-timeline-dot"><span class="about-timeline-ping"></span></div>
+              <div class="about-value-card" data-tilt>
+                <div class="about-value-icon">
+                  <span class="material-symbols-outlined">strategy</span>
+                </div>
+                <div class="about-value-number">02</div>
+                <h3 class="about-value-title">Strategy</h3>
+                <p class="about-value-desc">Translating raw insight into decisive direction — from technical architecture to visual identity systems — every move calibrated for maximum impact.</p>
+                <div class="about-card-glow"></div>
+              </div>
+            </div>
+
+            <div class="about-timeline-item" data-step="3">
+              <div class="about-timeline-dot"><span class="about-timeline-ping"></span></div>
+              <div class="about-value-card" data-tilt>
+                <div class="about-value-icon">
+                  <span class="material-symbols-outlined">code_blocks</span>
+                </div>
+                <div class="about-value-number">03</div>
+                <h3 class="about-value-title">Execution</h3>
+                <p class="about-value-desc">Engineering pixel-perfect, high-performance digital products with obsessive craft. No shortcuts, no compromises — only polished execution.</p>
+                <div class="about-card-glow"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CINEMATIC 3D METHODOLOGY ===== -->
+    <section class="methodology-cinematic-wrapper" id="methodology-section">
+      <div id="methodology-canvas-container"></div>
+      
+      <div class="container relative z-10 method-cinematic-container">
+        <div style="text-align:center;margin-bottom:100px;" class="reveal method-cinematic-header">
+          <h2 class="headline-lg method-glow-text" style="margin-bottom:20px;">Our Methodology</h2>
+          <p class="body-lg text-muted" style="max-width:640px;margin:0 auto;">A rigorous approach to digital innovation, ensuring every pixel serves a strategic purpose.</p>
+        </div>
+
+        <div class="method-timeline-wrapper">
+          <!-- Glowing Connection Line -->
+          <svg class="method-timeline-line" viewBox="0 0 1000 100" preserveAspectRatio="none">
+            <path class="timeline-path-bg" d="M 0,50 L 1000,50" />
+            <path class="timeline-path-glow" d="M 0,50 L 1000,50" />
+          </svg>
+
+          <div class="method-timeline-grid">
+            <!-- Phase 1 -->
+            <div class="method-3d-panel-container">
+              <div class="cinematic-3d-panel">
+                <div class="panel-glow-bg"></div>
+                <div class="panel-border-glow"></div>
+                <div class="panel-content">
+                  <div class="holographic-icon-wrapper purple">
+                    <div class="holo-ring holo-ring-1"></div>
+                    <div class="holo-ring holo-ring-2"></div>
+                    <span class="material-symbols-outlined icon-3d">explore</span>
+                  </div>
+                  <div class="step-number">01</div>
+                  <h3 class="panel-title">Discovery</h3>
+                  <p class="panel-desc">We dive deep into your brand identity, market positioning, and user needs to unearth unique opportunities for digital disruption.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="method-3d-panel-container">
+              <div class="cinematic-3d-panel">
+                <div class="panel-glow-bg"></div>
+                <div class="panel-border-glow"></div>
+                <div class="panel-content">
+                  <div class="holographic-icon-wrapper orange">
+                    <div class="holo-ring holo-ring-1"></div>
+                    <div class="holo-ring holo-ring-2"></div>
+                    <span class="material-symbols-outlined icon-3d">architecture</span>
+                  </div>
+                  <div class="step-number">02</div>
+                  <h3 class="panel-title">Strategy</h3>
+                  <p class="panel-desc">Translating insights into actionable roadmaps. We define the technical architecture and visual direction that aligns with business goals.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="method-3d-panel-container">
+              <div class="cinematic-3d-panel">
+                <div class="panel-glow-bg"></div>
+                <div class="panel-border-glow"></div>
+                <div class="panel-content">
+                  <div class="holographic-icon-wrapper green">
+                    <div class="holo-ring holo-ring-1"></div>
+                    <div class="holo-ring holo-ring-2"></div>
+                    <span class="material-symbols-outlined icon-3d">terminal</span>
+                  </div>
+                  <div class="step-number">03</div>
+                  <h3 class="panel-title">Development</h3>
+                  <p class="panel-desc">Executing with precision. We build scalable, high-performance digital solutions utilizing the latest frameworks and design systems.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OUR CLIENTS — INTERACTIVE CARD DECK (hidden for now) ===== -->
+    <section class="clients-deck-section" id="clients-showcase" style="display:none;">
+      <!-- Ambient glow orbs for this section -->
+      <div class="cd-orb cd-orb-1"></div>
+      <div class="cd-orb cd-orb-2"></div>
+      <div class="cd-orb cd-orb-3"></div>
+
+      <div class="cd-header-wrap">
+        <span class="tag-acid" style="margin-bottom: 24px; display: inline-block;">Our Clients</span>
+        <h2 class="headline-lg" style="margin-bottom: 16px; letter-spacing: -0.03em;">
+          Brands we've<br><span class="prismatic-text">shaped together</span>
+        </h2>
+        <p class="body-lg text-muted" style="margin-bottom: 0;">10 clients. Every one a story.</p>
+      </div>
+
+      <!-- Cards container -->
+      <div class="cd-deck-container" id="cd-deckContainer">
+        <div class="cd-deck-area" id="cd-deckArea"></div>
+      </div>
+
+    </section>
+
+    <!-- ===== TRUSTED BY BUSINESSES (client logos cluster) ===== -->
+    <section class="trusted-section" id="trusted">
+      <div class="trusted-inner">
+        <div class="trusted-cluster" aria-hidden="true">
+          <div class="tc-logo" style="left:34%; top:16%; --r:-3deg;"><img src="assets/clients/logos/kanak.jpg" alt=""></div>
+          <div class="tc-logo" style="left:66%; top:16%; --r:3deg;"><img src="assets/clients/logos/ioe.jpg" alt=""></div>
+          <div class="tc-logo" style="left:16%; top:30%; --r:-5deg;"><img src="assets/clients/logos/logan.jpg" alt=""></div>
+          <div class="tc-logo" style="left:84%; top:30%; --r:5deg;"><img src="assets/clients/logos/sagarmaps.jpg" alt=""></div>
+          <div class="tc-logo" style="left:8%;  top:53%; --r:-4deg;"><img src="assets/clients/logos/dist.jpg" alt=""></div>
+          <div class="tc-logo" style="left:92%; top:53%; --r:4deg;"><img src="assets/clients/logos/person.jpg" alt=""></div>
+          <div class="tc-logo" style="left:16%; top:76%; --r:4deg;"><img src="assets/clients/logos/indraini.jpg" alt=""></div>
+          <div class="tc-logo" style="left:84%; top:76%; --r:-4deg;"><img src="assets/clients/logos/abiir.svg" alt=""></div>
+          <div class="tc-logo" style="left:33%; top:84%; --r:3deg;"><img src="assets/clients/logos/dias.jpg" alt=""></div>
+          <div class="tc-logo" style="left:67%; top:84%; --r:-3deg;"><img src="assets/clients/logos/gratification.jpg" alt=""></div>
+        </div>
+        <div class="trusted-content">
+          <span class="tag-acid" style="margin-bottom:20px; display:inline-block;">Our Clients</span>
+          <h2 class="trusted-title">Trusted by businesses<br><span>from various industries</span></h2>
+          <p class="trusted-sub">Learn why brands trust Peculiex to shape their identity and complete their customer journeys.</p>
+          <a href="work.html" class="trusted-btn">Read Success Stories <span class="material-symbols-outlined">arrow_forward</span></a>
+        </div>
+        <span class="trusted-more">and many more...</span>
+      </div>
+    </section>
+
+    <!-- ===== ARE YOU READY SECTION ===== -->
+    <section class="are-you-ready-section" id="are-you-ready" style="background: var(--color-on-background); color: var(--color-background); height: 200vh; position: relative;">
+      <div class="are-you-ready-sticky" style="position: sticky; top: 0; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 0 5vw;">
+        <div class="are-you-ready-text-reveal" style="font-family: var(--font-headline); font-size: clamp(30px, 9vw, 150px); font-weight: 900; letter-spacing: -0.05em; line-height: 1; text-transform: uppercase; text-align: center; color: rgba(255,255,255,0.1); width: 100%; white-space: nowrap;">
+          Are You Ready?
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="container section-spacing">
+      <div class="cta-flip-container" style="perspective: 2000px; padding: 20px 0;">
+        <div class="cta-banner prismatic-gradient flip-on-scroll" style="transform-style: preserve-3d; transform-origin: center center;">
+          <div class="cta-glass-1"></div>
+          <div class="cta-glass-2"></div>
+          <div class="cta-content">
+            <h2 class="headline-lg">Are You Ready to Stand Out?</h2>
+            <p class="body-lg">Join the forward-thinking brands that trust us to redefine their digital presence.</p>
+            <a href="contact.html" class="btn-white magnetic">
+              <span class="magnetic-inner" style="display:flex;align-items:center;gap:8px;">
+                Start a Project <span class="material-symbols-outlined">north_east</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+  </main>
+
+  <!-- Footer -->
+  <!-- ===== CREATIVE FOOTER ===== -->
+  <footer class="footer-creative">
+    <div class="footer-creative-inner">
+      <!-- Huge Bold Typography -->
+      <div class="footer-cta reveal">
+        <h2 class="display-xl" style="font-size: clamp(60px, 15vw, 200px); line-height: 1; letter-spacing: -0.05em; margin-bottom: 24px; text-transform: uppercase;">
+          Let's Talk
+        </h2>
+        <a href="mailto:hello@peculiex.com" class="magnetic" style="font-size: clamp(24px, 5vw, 64px); display: inline-block; border-bottom: 3px solid var(--color-primary); padding-bottom: 8px;">hello@peculiex.com</a>
+      </div>
+
+      <!-- Links & Info -->
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="footer-heading">Studio</h4>
+          <a href="about.html" class="footer-link">About</a>
+          <a href="services.html" class="footer-link">Services</a>
+          <a href="influencer-marketing.html" class="footer-link">Influencer Marketing</a>
+          <a href="work.html" class="footer-link">Work</a>
+          <a href="contact.html" class="footer-link">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Socials</h4>
+          <div class="footer-social-icons">
+            <a href="https://api.whatsapp.com/send/?phone=919540724184&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="WhatsApp">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61566352892673" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/94871943/admin/dashboard/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/peculiex/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405a1.441 1.441 0 01-2.882 0 1.441 1.441 0 012.882 0z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col footer-col-brand">
+          <a href="index.html" class="footer-logo">Peculiex</a>
+          <p class="text-muted" style="margin-top: 16px;">We help brands stand out through powerful design, strategy and storytelling.</p>
+          <p class="text-muted" style="margin-top: 12px; display: flex; align-items: center; gap: 8px; font-weight: 500;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            Based in Delhi, India, Asia
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 Peculiex Agency. All rights reserved.</p>
+        <p>Built with Passion</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Actions (Music & Back to top) -->
+  <div class="floating-actions">
+    <button class="fab" id="music-toggle" aria-label="Toggle Music" title="Play/Pause Background Music">
+      <div class="equalizer-icon">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </button>
+    <button class="fab" id="back-to-top" aria-label="Back to Top" title="Scroll to Top">
+      <span class="material-symbols-outlined">arrow_upward</span>
+    </button>
+  </div>
+
+  <!-- Audio Element (Hidden) -->
+  <audio id="bg-audio" loop>
+    <source src="assets/videoplayback.m4a" type="audio/mp4">
+  </audio>
+
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="main.js"></script>
+
+  <!-- ===== CLIENTS CARD DECK SCRIPT ===== -->
+  <script>
+  (function() {
+    'use strict';
+
+    const cdClients = [
+      {
+        name: "Delhi Institute of Advanced Studies",
+        img: "assets/clients/dias.jpg",
+        short: "DIAS", sector: "Education",
+        detail: "Full website redesign & digital presence strategy",
+        mono: { bg: "rgba(237,233,254,0.9)", text: "#6d28d9", border: "rgba(167,139,250,0.3)" },
+        back: { bg: "linear-gradient(145deg,rgba(237,233,254,0.95),rgba(221,214,254,0.88))", text: "#4c1d95" },
+        glow: "#c4b5fd"
+      },
+      {
+        name: "Person To Personality",
+        img: "assets/clients/person-to-personality.jpg",
+        short: "P2P", sector: "Coaching",
+        detail: "Brand identity, content systems & online presence",
+        mono: { bg: "rgba(255,237,213,0.9)", text: "#c2410c", border: "rgba(251,146,60,0.3)" },
+        back: { bg: "linear-gradient(145deg,rgba(255,237,213,0.95),rgba(254,215,170,0.88))", text: "#7c2d12" },
+        glow: "#fdba74"
+      },
+      {
+        name: "Indraini",
+        short: "IN", sector: "Lifestyle",
+        detail: "E-commerce store & bespoke visual identity",
+        mono: { bg: "rgba(254,249,195,0.9)", text: "#a16207", border: "rgba(234,179,8,0.3)" },
+        back: { bg: "linear-gradient(145deg,rgba(254,249,195,0.95),rgba(253,224,71,0.75))", text: "#713f12" },
+        glow: "#fde047"
+      },
+      {
+        name: "Abiir",
+        short: "AB", sector: "Retail",
+        detail: "Product catalogue, brand storytelling & store UX",
+        mono: { bg: "rgba(209,250,229,0.9)", text: "#065f46", border: "rgba(52,211,153,0.3)" },
+        back: { bg: "linear-gradient(145deg,rgba(209,250,229,0.95),rgba(167,243,208,0.88))", text: "#064e3b" },
+        glow: "#6ee7b7"
+      },
+      {
+        name: "IOE Health Care",
+        short: "IOE", sector: "Healthcare",
+        detail: "Patient-first UX & trust-forward web design",
+        mono: { bg: "rgba(224,242,254,0.9)", text: "#075985", border: "rgba(56,189,248,0.3)" },
+        back: { bg: "linear-gradient(145deg,rgba(224,242,254,0.95),rgba(186,230,253,0.88))", text: "#0c4a6e" },
+        glow: "#7dd3fc"
+      },
+      {
+        name: "Logan College",
+        img: "assets/clients/logan-college.jpg",
+        short: "LC", sector: "Education",
+        detail: "Admissions portal redesign & campus branding",
+        mono: { bg: "rgba(252,231,243,0.9)", text: "#9d174d", border: "rgba(244,114,182,0.3)" },
+        back: { bg: "linear-gradient(145deg,rgba(252,231,243,0.95),rgba(251,207,232,0.88))", text: "#831843" },
+        glow: "#f9a8d4"
+      },
+      {
+        name: "Delhi Institute of Science & Tech",
+        img: "assets/clients/dist.jpg",
+        short: "DIST", sector: "Education",
+        detail: "End-to-end digital ecosystem overhaul",
+        mono: { bg: "rgba(237,233,254,0.9)", text: "#4c1d95", border: "rgba(139,92,246,0.3)" },
+        back: { bg: "linear-gradient(145deg,rgba(237,233,254,0.95),rgba(196,181,253,0.75))", text: "#3b0764" },
+        glow: "#a78bfa"
+      },
+      {
+        name: "Sagar Maps",
+        short: "SM", sector: "GeoTech",
+        detail: "Mapping product UI & interactive web platform",
+        mono: { bg: "rgba(220,252,231,0.9)", text: "#14532d", border: "rgba(74,222,128,0.3)" },
+        back: { bg: "linear-gradient(145deg,rgba(220,252,231,0.95),rgba(187,247,208,0.88))", text: "#14532d" },
+        glow: "#86efac"
+      },
+      {
+        name: "Kanak and Cargo",
+        img: "assets/clients/kanak-cargo.jpg",
+        short: "K&C", sector: "Logistics",
+        detail: "B2B website & lead generation engine",
+        mono: { bg: "rgba(255,237,213,0.9)", text: "#92400e", border: "rgba(245,158,11,0.3)" },
+        back: { bg: "linear-gradient(145deg,rgba(255,237,213,0.95),rgba(253,230,138,0.75))", text: "#78350f" },
+        glow: "#fcd34d"
+      },
+      {
+        name: "Gratifications Consultants",
+        img: "assets/clients/gratification.jpg",
+        short: "GC", sector: "Consulting",
+        detail: "Authority-building web presence & positioning",
+        mono: { bg: "rgba(243,232,255,0.9)", text: "#6b21a8", border: "rgba(192,132,252,0.3)" },
+        back: { bg: "linear-gradient(145deg,rgba(243,232,255,0.95),rgba(233,213,255,0.88))", text: "#581c87" },
+        glow: "#d8b4fe"
+      },
+    ];
+
+    const deckContainer = document.getElementById('cd-deckContainer');
+    const deckArea = document.getElementById('cd-deckArea');
+    const section = document.querySelector('.clients-deck-section');
+    if (!deckArea || !deckContainer || !section) return;
+
+    let dealt = false;
+
+    // Bright, brilliant gradients — one per card (cycles if more cards than colours)
+    const CARD_GRADS = [
+      'linear-gradient(150deg,#8B2CF5,#5b16b0)',
+      'linear-gradient(150deg,#ff7a3d,#cd4800)',
+      'linear-gradient(150deg,#ff4d9d,#c2185b)',
+      'linear-gradient(150deg,#2f6df6,#1736c0)',
+      'linear-gradient(150deg,#19c37d,#0c7d52)',
+      'linear-gradient(150deg,#13c2c2,#0a7e8c)',
+      'linear-gradient(150deg,#7b5cff,#3a32c0)',
+      'linear-gradient(150deg,#f7b733,#e0820b)',
+      'linear-gradient(150deg,#ff5a5f,#d6336c)',
+      'linear-gradient(150deg,#b21cd6,#7a1490)'
+    ];
+    cdClients.forEach(function(c, i) { c.grad = CARD_GRADS[i % CARD_GRADS.length]; });
+
+    function getCardDimensions() {
+      const vw = window.innerWidth;
+      if (vw <= 480) return { w: 144, h: 186 };
+      if (vw <= 767) return { w: 160, h: 206 };
+      return { w: 200, h: 256 };
+    }
+
+    function buildCards() {
+      cdClients.forEach(function(c, i) {
+        var wrap = document.createElement('div');
+        wrap.className = 'cd-card-wrap stacked';
+        wrap.style.zIndex = i;
+        wrap.style.transform = 'none';
+        wrap.dataset.index = i;
+        wrap.dataset.rot = '0';
+
+        // Image cards: brand-colour sheen on top + dark scrim (so white text
+        // stays readable) over the client work image. Otherwise the vivid gradient.
+        var faceBg = c.img
+          ? "linear-gradient(160deg, " + c.glow + "5e, rgba(0,0,0,0) 58%), " +
+            "radial-gradient(130% 95% at 50% 42%, rgba(0,0,0,0.30), rgba(0,0,0,0.72)), " +
+            "url('" + c.img + "') center/cover no-repeat"
+          : c.grad;
+
+        wrap.innerHTML =
+          '<div class="cd-card-inner">' +
+            '<div class="cd-card-face" style="background:' + faceBg + '">' +
+              '<div class="cd-card-name">' + c.name + '</div>' +
+              '<div class="cd-card-sector">' + c.sector + '</div>' +
+              '<div class="cd-card-cta">Read story <span class="material-symbols-outlined" style="font-size:13px;">arrow_outward</span></div>' +
+            '</div>' +
+          '</div>';
+
+        // hover lift — straighten + raise the card (only once it has fanned out)
+        wrap.addEventListener('mouseenter', function () {
+          if (!wrap.classList.contains('fanned')) return;
+          wrap.style.zIndex = 300;
+          wrap.style.transform = 'translateY(-28px) rotate(0deg) scale(1.07)';
+        });
+        wrap.addEventListener('mouseleave', function () {
+          if (!wrap.classList.contains('fanned')) return;
+          wrap.style.zIndex = wrap.dataset.z || '';
+          wrap.style.transform = 'rotate(' + wrap.dataset.rot + 'deg)';
+        });
+        // click → open the client pop-up
+        wrap.addEventListener('click', function () { openModal(cdClients[+wrap.dataset.index]); });
+
+        deckArea.appendChild(wrap);
+      });
+    }
+
+    /* ----- client pop-up modal ----- */
+    var modal = document.createElement('div');
+    modal.className = 'cd-modal';
+    modal.innerHTML =
+      '<div class="cd-modal-backdrop"></div>' +
+      '<div class="cd-modal-card">' +
+        '<button class="cd-modal-close" aria-label="Close"><span class="material-symbols-outlined">close</span></button>' +
+        '<div class="cd-modal-name"></div>' +
+        '<div class="cd-modal-sector"></div>' +
+        '<div class="cd-modal-divider"></div>' +
+        '<div class="cd-modal-tag">What we built</div>' +
+        '<div class="cd-modal-detail"></div>' +
+      '</div>';
+    document.body.appendChild(modal);
+    var mCard = modal.querySelector('.cd-modal-card');
+    var mName = modal.querySelector('.cd-modal-name');
+    var mSector = modal.querySelector('.cd-modal-sector');
+    var mDetail = modal.querySelector('.cd-modal-detail');
+
+    function openModal(c) {
+      if (!c) return;
+      mName.textContent = c.name;
+      mSector.textContent = c.sector;
+      mDetail.textContent = c.detail;
+      // open the pop-up in the same colour as the card (with a soft dark
+      // scrim layered on top so the white text stays readable on any gradient)
+      mCard.style.background = 'linear-gradient(160deg, rgba(0,0,0,0.16), rgba(0,0,0,0.32)), ' + c.grad;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    modal.querySelector('.cd-modal-backdrop').addEventListener('click', closeModal);
+    modal.querySelector('.cd-modal-close').addEventListener('click', closeModal);
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+
+    var PAD_Y = 36;
+
+    // Fanned arc layout — cards spread in a shallow curve, centre card upright
+    function getPositions() {
+      var rect = deckContainer.getBoundingClientRect();
+      var sW = rect.width;
+      var dim = getCardDimensions();
+      var n = cdClients.length;
+      var center = (n - 1) / 2;
+
+      var spacing = sW < 560 ? 30 : sW < 900 ? 52 : sW < 1200 ? 78 : 98;
+      // keep the whole fan inside the available width
+      while (spacing * (n - 1) + dim.w > sW - 24 && spacing > 16) spacing -= 2;
+      var angleStep = sW < 560 ? 3.4 : 5;   // deg of tilt per card from centre
+      var arcDrop = sW < 560 ? 2.4 : 3.4;   // how much the ends dip down (shallow arc)
+
+      var topBase = PAD_Y;
+      var list = cdClients.map(function(_, i) {
+        var off = i - center;
+        return {
+          left: sW / 2 + off * spacing - dim.w / 2,
+          top: topBase + off * off * arcDrop,
+          rot: off * angleStep,
+          z: 100 - Math.round(Math.abs(off) * 4)
+        };
+      });
+      var gridH = topBase + center * center * arcDrop + dim.h;
+      return { list: list, gridH: gridH };
+    }
+
+    function scrollToClients(target) {
+      var nav = document.getElementById('navbar');
+      var navH = nav ? nav.offsetHeight : 80;
+      var el = target || section;
+      var y = el.getBoundingClientRect().top + window.pageYOffset - navH - 16;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+
+    function deal() {
+      if (dealt) return;
+      dealt = true;
+      deckArea.classList.add('active');
+      section.classList.add('dealt'); // reveals the deck (rises up) + expands the section
+
+      var pos = getPositions();
+      var positions = pos.list;
+      deckContainer.style.minHeight = (pos.gridH + PAD_Y * 2) + 'px';
+
+      var cards = Array.from(deckArea.querySelectorAll('.cd-card-wrap'));
+
+      cards.forEach(function(card, i) {
+        setTimeout(function() {
+          var p = positions[i];
+          card.classList.remove('stacked');
+          card.classList.add('flying');
+          card.style.left = p.left + 'px';
+          card.style.top = p.top + 'px';
+          card.style.transform = 'rotate(' + p.rot + 'deg)';
+          card.style.zIndex = p.z;
+          card.dataset.z = p.z;
+          card.dataset.rot = p.rot;
+          card.style.marginLeft = '0';
+          card.style.marginTop = '0';
+          // settle into the snappy hover-ready state once the spread finishes
+          setTimeout(function() { card.classList.remove('flying'); card.classList.add('fanned'); }, 780);
+        }, 260 + i * 70); // small delay lets the section rise first, then the fan spreads
+      });
+    }
+
+    buildCards();
+
+    // Auto-spread once the section scrolls into view (no button)
+    var sectionObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          deal();
+          sectionObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.25 });
+    sectionObserver.observe(section);
+
+  })();
+  </script>
+
+</body>
+</html>
