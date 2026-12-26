@@ -92,6 +92,22 @@ class PublicSiteTest extends TestCase
         $response->assertSee('"@type": "BlogPosting"', false);
     }
 
+    public function test_missing_uploads_use_a_crawlable_blog_image_without_replacing_external_images(): void
+    {
+        $post = Post::published()->firstOrFail();
+        $post->update(['featured_image' => 'posts/missing-cover.jpg', 'og_image' => 'posts/missing-card.jpg']);
+
+        $this->get('/blog/'.$post->slug)->assertOk()
+            ->assertSee('property="og:image" content="'.asset('assets/og/blog.jpg').'"', false)
+            ->assertDontSee('missing-cover.jpg')
+            ->assertDontSee('missing-card.jpg');
+
+        $post->update(['og_image' => 'https://images.example.com/article.jpg']);
+
+        $this->get('/blog/'.$post->slug)->assertOk()
+            ->assertSee('property="og:image" content="https://images.example.com/article.jpg"', false);
+    }
+
     public function test_a_draft_post_is_not_reachable(): void
     {
         $draft = Post::factory()->create(['status' => 'draft', 'published_at' => null]);

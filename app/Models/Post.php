@@ -145,7 +145,7 @@ class Post extends Model
     public function getFeaturedImageUrlAttribute(): string
     {
         return $this->resolveImageUrl($this->featured_image)
-            ?? asset('assets/perf_marketing_bg.png');
+            ?? asset('assets/og/blog.jpg');
     }
 
     /** Featured image for on-page use: the light WebP copy when one exists. */
@@ -165,8 +165,8 @@ class Post extends Model
 
     public function getOgImageUrlAttribute(): string
     {
-        if (filled($this->og_image)) {
-            return $this->resolveImageUrl($this->og_image);
+        if ($image = $this->resolveImageUrl($this->og_image)) {
+            return $image;
         }
 
         $card = 'assets/og/blog-'.pathinfo((string) $this->featured_image, PATHINFO_FILENAME).'.jpg';
@@ -188,15 +188,20 @@ class Post extends Model
             return $path;
         }
 
-        if (Str::startsWith($path, '/')) {
-            return asset(ltrim($path, '/'));
+        $relative = ltrim($path, '/');
+        if (! str_starts_with($path, '/') && ! str_starts_with($relative, 'storage/')) {
+            $relative = 'storage/'.$relative;
         }
 
-        if (Str::startsWith($path, 'storage/')) {
-            return asset($path);
+        if (str_starts_with($relative, 'storage/')) {
+            $upload = substr($relative, strlen('storage/'));
+
+            if (! is_file(storage_path('app/public/'.$upload)) && ! is_file(public_path($relative))) {
+                return null;
+            }
         }
 
-        return asset('storage/'.$path);
+        return asset($relative);
     }
 
     public function getSeoTitleAttribute(): string
